@@ -1,0 +1,61 @@
+Package C - Real World Uses, Redis vs SQL & Summary
+Topics:
+Companies using Redis
+The benefits and drawbacks
+When redis is a better choice than SQL
+When SQL is a better choice than Redis
+Final takeaway
+
+
+PACKAGE C - Redis in the Real World: When Redis Helps and When SQL Is Better
+
+1. Real companies and what they use Redis for
+   - Microsoft, Adobe, and IBM: these are widely recognized technology companies, and Redis is used throughout familiar technology ecosystems for fast caching and temporary application data. Redis's public customer directory shows Adobe and IBM as companies building with Redis, while Microsoft offers Azure Managed Redis. Microsoft and Adobe are examples of why a fast data layer matters for large, widely used products, although the public directory does not describe each company's exact private workload.
+   - Ulta Beauty: Redis reports that Ulta uses Redis Cloud caching for inventory and personalized shopping experiences. Its case study says inventory calls went from about 2 seconds to 1 millisecond.
+   - Real-world pattern: Redis often works as a speed-up layer beside another system. It may cache a frequent answer or hold a short-lived value, rather than replacing every database.
+
+2. Benefits and drawbacks
+   Benefits:
+   - Fast: Redis keeps working data in memory (RAM), so common requests usually avoid slower disk reads.
+   - Flexible: strings, hashes, lists, sets, and sorted sets let developers match a simple data pattern to a command.
+   - Useful features: expiration can remove old login sessions automatically, and sorted sets can maintain rankings.
+
+   Drawbacks:
+   - RAM costs more and may hold less data than disk storage.
+   - Data can be lost if Redis stops without saving or after a power failure, unless a persistence method is configured.
+   - Redis must still be kept consistent with the main database. A stale cache can display old information.
+   - Redis is not the best default for every query or for complicated relationships and reports.
+
+3. When Redis is a better choice than SQL
+   Choose Redis when:
+   - Speed is more important than permanent storage for a small, frequently used piece of data.
+   - The app needs a cache, login session, shopping cart, leaderboard, counters, or a short-lived notification.
+   - The key is already known. Redis can perform a direct key lookup instead of joining several SQL tables.
+   - Temporary data can expire automatically, such as a 30-minute password-reset code.
+
+4. When SQL is a better choice than Redis
+   Choose SQL when:
+   - The data must be permanent and recoverable, such as grades, payments, orders, or customer records.
+   - Transactions must follow strict rules, especially when several related records must be changed together.
+   - Queries involve joins, filters, grouping, reporting, or searches across many rows.
+   - Accuracy and a clear record of past changes matter more than extreme speed.
+
+   Example: A school stores student grades and enrollment history in SQL. Redis can temporarily cache the grade summary shown on a dashboard, but SQL remains the source of record.
+
+5. Strong final takeaway
+   Redis and SQL are not usually opponents. SQL provides durable, structured storage and rich queries; Redis provides very fast access to selected data. The strongest design uses SQL for the real record and Redis for the temporary or frequently requested copy. The best choice depends on the job: permanent and relational data belongs in SQL, while short-lived or repeated fast lookups are often better in Redis.
+
+Short demo idea:
+   1. Create a SQL Customer table with customer ID, name, and current points.
+   2. Store a frequently requested copy as Redis hash "customer:101" and give it an expiration.
+   3. Read and update the cache, then show a Redis counter and leaderboard.
+   4. Update the customer's points in SQL, then refresh the Redis copy to show manual cache synchronization.
+   Result: Redis is useful for fast, temporary lookups, while SQL remains the permanent source of truth. See the separate files in "short demo of REDIS" for setup and commands.
+
+Sources
+   1. Redis data types and sample uses: https://redis.io/docs/latest/develop/data-types/
+   2. Redis persistence options and risks: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+   3. Redis customer directory (Adobe, IBM, and other listed brands): https://redis.io/customers/
+   4. Ulta Beauty Redis case study: https://redis.io/customers/ulta-beauty/
+   5. Microsoft Learn, Azure Managed Redis: https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/
+   6. Microsoft Learn, SQL Server databases: https://learn.microsoft.com/en-us/sql/relational-databases/databases/databases

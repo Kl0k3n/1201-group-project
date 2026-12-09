@@ -1,0 +1,127 @@
+REDIS CLASS DEMO: CUSTOMER CACHE, EXPIRATION, AND LEADERBOARD
+
+Goal
+----
+Show how Redis can keep a quick, temporary copy of customer data while SQL Server
+remains the durable source of truth. The guided demonstration takes about 2-5 minutes.
+
+Files in this folder
+--------------------
+docker-compose.yml       Starts a local Redis server and keeps its data in a Docker volume.
+redis-commands.redis     Native Redis commands for DBeaver's Redis editor.
+sql-server.sql           Optional SQL Server table, matching rows, and cache-refresh example.
+
+Important: Redis and SQL Server use different DBeaver connections and different editors.
+Run redis-commands.redis only in the Redis connection's editor. Run sql-server.sql only
+in the SQL Server connection's editor. Redis commands are not SQL statements; do not
+paste them into a SQL Server or generic SQL editor.
+
+1. Start Redis with Docker
+--------------------------
+Install Docker Desktop (or Docker Engine with the Compose plugin), then open a terminal
+in this folder and run:
+
+    docker compose up -d
+
+Wait until this reports the Redis container as healthy:
+
+    docker compose ps
+
+The Compose file publishes Redis on localhost port 6379. It enables append-only-file
+persistence and stores data in a named Docker volume.
+
+2. Add the Redis connection in DBeaver
+--------------------------------------
+DBeaver's Redis driver is available in its Lite, Enterprise, and Ultimate editions; check
+your installed edition/version if Redis is not listed. In DBeaver:
+
+1. Choose Database > New Database Connection (or the New Connection button).
+2. Search for and select Redis, then continue.
+3. Use a standalone/direct connection with host 127.0.0.1, port 6379, and database 0.
+4. Leave username and password blank for this local demo container.
+5. Test the connection and finish.
+
+If DBeaver prompts to download its Redis driver, allow the download. Do not select SQL
+Server when creating the Redis connection.
+
+3. Run the Redis demonstration
+------------------------------
+1. In DBeaver, open the Redis connection's SQL Editor. Open this folder's
+   redis-commands.redis file in the editor (or copy its commands into that Redis editor).
+2. Execute one Redis command at a time, in order, using DBeaver's Execute SQL Statement
+   action (commonly Ctrl+Enter). Select a single command/line before executing if needed.
+   The editor is SQL-like, but these are native Redis commands; do not add SQL syntax.
+3. The first DEL removes only this demo's named keys, so the script can be rerun safely.
+4. Observe the customer hash, its updated points, the hash's 300-second TTL, the status
+   value and its 30-second TTL, the incrementing page-view counter, and the leaderboard.
+5. After about 30 seconds, run GET customer:101:status again: Redis returns a nil/missing
+   value because its expiration time elapsed. A TTL near 30 means seconds remaining.
+
+The final HSET and ZADD commands model the manual cache refresh from the SQL example.
+They are included at the end so you can demonstrate the updated customer value and rank.
+
+4. Optional SQL Server comparison and cache sync
+------------------------------------------------
+This part requires access to a SQL Server instance. It is optional; the Redis-only demo
+works without SQL Server.
+
+1. In DBeaver, create a separate SQL Server connection using your server's host, port,
+   authentication, and a dedicated demo database. Do not use a production database.
+2. Open sql-server.sql using that SQL Server connection's editor and execute the script.
+   The script drops and recreates dbo.Customer, so run it only in a dedicated demo
+   database where that reset is safe.
+3. The SQL rows match the initial Redis demo data: customer 101 is Alex with 120 points;
+   customer 102 is Sam with 200 points.
+4. The script updates customer 101 to 135 points in SQL Server. To synchronize the demo
+   cache, switch to the separate Redis connection and run these commands there:
+
+       HSET customer:101 points 135
+       ZADD demo:leaderboard 135 Alex
+
+5. Run HGETALL customer:101 and ZREVRANGE demo:leaderboard 0 -1 WITHSCORES in the Redis
+   editor to see the refreshed values. This is a manual cache refresh, not live replication.
+
+5. Suggested 2-5 minute presentation
+------------------------------------
+1. Say: "SQL Server stores the durable customer record; Redis is a fast cache for a copy."
+2. Run HGETALL customer:101 and point out the key and its fields.
+3. Run HSET customer:101 points 125, then HGET customer:101 points to show a Redis update.
+4. Show the customer cache's 300-second TTL and status key's 30-second TTL; explain that
+   Redis can remove temporary data automatically.
+5. Run INCR demo:page_views twice and show the leaderboard with
+   ZREVRANGE demo:leaderboard 0 -1 WITHSCORES.
+6. If SQL Server is available, show the SQL update, then refresh the Redis cache separately.
+   Emphasize that the two systems do not synchronize automatically in this example.
+
+Expected output
+---------------
+HGETALL customer:101 initially shows id 101, name Alex, alex@example.com, and 120 points. The first Redis
+update makes HGET customer:101 points return 125; after the optional SQL sync it returns
+135. TTL customer:101 starts near 300 seconds; TTL customer:101:status starts near 30.
+GET customer:101:status returns active_v2 before expiration and nil afterward.
+INCR returns 1 and then 2. The initial leaderboard ranks Sam (200) above Alex (120);
+after the cache refresh, it ranks Sam (200) above Alex (135). DBeaver may display returned
+values in a grid or a text/result panel depending on its version.
+
+Reset and cleanup
+-----------------
+To clear only the demo keys, execute this in the Redis editor:
+
+    DEL customer:101 customer:101:status demo:page_views demo:leaderboard
+
+To stop Redis but preserve its data:
+
+    docker compose down
+
+To stop Redis and permanently delete the named Redis data volume as well:
+
+    docker compose down -v
+
+The SQL reset drops dbo.Customer. Run sql-server.sql again only in the dedicated demo
+database, or remove that table yourself when finished.
+
+References
+----------
+DBeaver Redis connection guide: https://dbeaver.com/docs/dbeaver/Redis/
+Redis data types and command use: https://redis.io/docs/latest/develop/data-types/
+Redis persistence options: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/

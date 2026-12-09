@@ -1,0 +1,21 @@
+DEL customer:101 customer:101:status demo:page_views demo:leaderboard
+HSET customer:101 id 101 name Alex email alex@example.com points 120
+HGETALL customer:101
+EXPIRE customer:101 300
+TTL customer:101
+HSET customer:101 points 125
+HGET customer:101 points
+SET customer:101:status active
+GET customer:101:status
+SET customer:101:status active_v2
+GET customer:101:status
+EXPIRE customer:101:status 30
+TTL customer:101:status
+INCR demo:page_views
+INCR demo:page_views
+ZADD demo:leaderboard 120 Alex 200 Sam
+ZREVRANGE demo:leaderboard 0 -1 WITHSCORES
+HSET customer:101 points 135
+ZADD demo:leaderboard 135 Alex
+HGETALL customer:101
+ZREVRANGE demo:leaderboard 0 -1 WITHSCORES
