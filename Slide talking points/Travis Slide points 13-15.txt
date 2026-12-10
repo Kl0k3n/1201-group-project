@@ -1,0 +1,8 @@
+Slide 13:
+#Clue #5 -Real world uses.
+
+REDIS is commonly used by many large companies, including Microsoft, Adobe, IBM, and Ultra Beauty (A popular american brand). This is due to its immense benefits in response time compared to SQL database systems. For example, a documented case study involving Ultra Beauty, which uses REDIS Cloud Caching for its online shopping platform, found that using REDIS reduced inventory call time from about 2 seconds, down to one millisecond. This is due to REDIS storing its data in RAM, which is much faster than persistent storage.
+
+Slide 14:
+
+Slide 15:
