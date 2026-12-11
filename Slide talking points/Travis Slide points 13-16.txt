@@ -1,8 +1,44 @@
 Slide 13:
 #Clue #5 -Real world uses.
 
-REDIS is commonly used by many large companies, including Microsoft, Adobe, IBM, and Ultra Beauty (A popular american brand). This is due to its immense benefits in response time compared to SQL database systems. For example, a documented case study involving Ultra Beauty, which uses REDIS Cloud Caching for its online shopping platform, found that using REDIS reduced inventory call time from about 2 seconds, down to one millisecond. This is due to REDIS storing its data in RAM, which is much faster than persistent storage.
+REDIS, short for "Remote Dictionary Server", is commonly used by many large companies, including Microsoft, Adobe, IBM, and Ultra Beauty (A popular american brand). This is due to its immense benefits in response time compared to SQL database systems. For example, a documented case study involving Ultra Beauty, which uses REDIS Cloud Caching for its online shopping platform, found that using REDIS reduced inventory call time from about 2 seconds, down to one millisecond. This is due to REDIS storing its data in RAM, which is much faster than persistent storage.
 
 Slide 14:
 
+#Clue #6 -Redis vs SQL
+
+Benefits of Redis:
+
+-Redis is much faster than SQL, as mentioned in the Ultra Beauty study.
+    -Due to the database being stored in RAM:
+
+    #Informational notes, if asked about it:
+        • RAM (~96 GB/s): ~14x faster than an M.2 NVMe SSD (and ~800x faster than an HDD; up to 100,000x faster in access latency).
+        • M.2 NVMe SSD (~7 GB/s): ~13x faster than a SATA SSD.
+        • SATA SSD (~550 MB/s): ~4.5x faster than an HDD.
+        • HDD (~120 MB/s): Baseline slowest tier (with 100,000x+ slower random access latency than RAM).
+
+-Redis is flexible, able to handle different types of data such as strings, hashes, lists, sets, etc. This allows developers to use the type best suited to their needs.
+
+-Able to store temporary data, such as a login session, and have it expire automatically after a set amount of time.
+
+Drawbacks/ Benefits of SQL:
+
+-RAM is expensive (As we gamers are well aware) so actively storing an entire large database can be very costly, compared to much cheaper hard drives, or even SSD's by relative cost.
+
+-Also, RAM is volatile temporary memory, so if the server is shut down, or has a power loss, all of that information is lost instantly. The solution for this is having a "Persistence method".
+
+    #Informational notes, if asked about it:
+        In Redis, a persistence method is a mechanism that writes your in-memory data to durable storage (like an SSD) so it survives server restarts or crashes. Because Redis normally keeps data in RAM for speed, persistence is optional and configured based on how much data loss you can tolerate.
+
+-SQL is considered the "Source of truth" as its records are permanent, and up to date, whereas Redis can possibly present outdated cached memory, if it has not updated after a change was made.
+
+-Redis is not great for more complex or relational queries.
+
 Slide 15:
+
+#Case Closed
+
+-Read out powerpoint summary.
+
+-Present Demo.
