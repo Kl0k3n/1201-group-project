@@ -1,0 +1,57 @@
+Slide 1
+Why ChatGPT, Discord, and Reddit Can't Wait for SQL
+Good evening everyone. We're Group 3, and tonight we're investigating Redis and in-memory databases.
+Throughout this semester we've focused primarily on relational databases such as SQL Server and PostgreSQL.
+But many modern applications use additional technologies alongside traditional databases.
+Our investigation started with a simple question:
+Why can't applications like ChatGPT, Discord, and Reddit always wait for SQL?
+To answer that question, we'll follow the clues and discover where Redis fits into modern software systems.
+*CLICK*
+
+Slide 2
+Following the Clues
+Every good investigation starts with a mystery.
+Tonight we're going to follow a trail of clues.
+We'll begin with the problem modern applications face.*CLICK* 
+Then we'll discover Redis *CLICK* 
+Learn how it works *CLICK* 
+See it in action *CLICK*
+Examine real-world uses *CLICK* 
+Compare it to SQL databases *CLICK* 
+And finally determine where Redis fits in modern application design.
+
+Let's start with our first clue.
+*CLICK*
+
+Slide 3
+🔍 The Problem
+Applications like ChatGPT, Discord, Reddit, and Shopify serve millions of users every day.
+Every interaction requires information, such as who the user is, whether they're logged in, what they've recently accessed, and sometimes even their current session or shopping cart.
+At first, a traditional relational database works perfectly. If only a few people are using an application, SQL Server or PostgreSQL can easily handle the requests.
+But what happens when millions of users begin asking for information at the same time?
+Even if each lookup only takes a fraction of a second, those delays add up. Suddenly, the database becomes a traffic intersection that every request has to pass through.
+Users don't care why an application is slow. They just know that it's slow.
+Imagine Brightspace logging you out after every click because it had to retrieve your session information every single time.
+Or imagine Discord taking five seconds every time you opened a channel.
+Or imagine ChatGPT taking ten seconds before it even remembered who you were.
+Companies quickly discovered that simply buying bigger databases wasn't always enough.
+They needed a different approach.
+And that brings us to our next clue.
+*CLICK*
+
+Slide 4
+⚡ Redis Appears
+Companies eventually realized they didn't really have a database problem.
+They had a speed problem.
+User sessions, shopping carts, recent activity, and cached information were being requested over and over again.
+Developers needed a way to access frequently used information much faster than traditional databases could provide.
+In 2009, Salvatore Sanfilippo introduced Redis, which stands for Remote Dictionary Server.
+Redis was built around a surprisingly simple idea:
+Keep frequently used information in memory, where it can be retrieved almost instantly.
+Unlike the relational databases we've been studying this semester, Redis wasn't designed around complex relationships, joins, or permanent storage.
+It was designed around one primary goal: speed.
+What's interesting is that Redis usually doesn't replace databases like SQL Server or PostgreSQL.
+Instead, it works alongside them.
+A relational database continues storing important business information, while Redis helps applications quickly retrieve the data that users request most often.
+So how exactly does Redis do that?
+I'll now hand things over to Maya, who will explain how Redis works.
